@@ -50,7 +50,7 @@ def transfer_money(account_balance, password, customer_list):
                             print("Invalid entry")
                         else:
                             break
-                    if amount > account_balance:
+                    if amount > account_balance or amount < 0:
                         print("Your balance is not enough to complete the transaction")
                         continue
                     else: 
@@ -99,7 +99,7 @@ def momopay_paybill(account_balance, merchant_list):
                         print("Invalid amount entered")
                     else:
                         break
-                if amount > account_balance:
+                if amount > account_balance or amount < 0:
                         print("Your balance is not enough to complete the transaction")
                         continue
                 else: 
