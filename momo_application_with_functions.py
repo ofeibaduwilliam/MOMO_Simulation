@@ -116,11 +116,9 @@ def momopay_paybill(account_balance, merchant_list):
     
 
 def airtime_bundle(account_balance):
-    '''
-    account_balance (float) : User's current account balance
+    '''account_balance (float) : User's current account balance
     Allows customers to buy airtime and data bundles of choice
-    Returns account_balance
-    '''
+    Returns account_balance'''
     print("Airtime and Bundles")
     print("1. Buy Airtime\n2. Buy Bundles")
     while True:
@@ -150,15 +148,46 @@ def airtime_bundle(account_balance):
                         print(f"You have successfully purchased airtime worth {airtime}")
                         break
             elif choice == 2:
-                print("Buy Bundles:")
-                print("1. GHC 5 (280 MB)")
-                print("2. GHC 10 (667 MB)")
-                print("3. GHC 100 (10GB)")
-                print("4. Flexi-Bundle (GHS0 - GHS400)")
                 while True:
+                    print("Buy Bundles:")
+                    print("1. GHC 5 (280 MB)")
+                    print("2. GHC 10 (667 MB)")
+                    print("3. GHC 100 (10GB)")
+                    print("4. Flexi-Bundle (GHS0 - GHS400)")
                     bundle_type = input("Choose your bundle type: ").strip()
                     if bundle_type == "1" or bundle_type == "2" or bundle_type == "3" or bundle_type == "4":
-                        pass
+                        if bundle_type == "1":
+                            amount = 5
+                            data = "280 MB"
+                            if amount > account_balance:
+                                print("Your balance is not enough to complete the transaction")
+                                continue
+                            else:
+                                account_balance = account_balance - amount
+                                print(f"You have successfully purchased {data} for {amount}")
+                                break
+                        elif bundle_type == "2":
+                            amount = 10
+                            data = "667 MB"
+                            if amount > account_balance:
+                                print("Your balance is not enough to complete the transaction")
+                                continue
+                            else:
+                                account_balance = account_balance - amount
+                                print(f"You have successfully purchased {data} for {amount}")
+                                break
+                        elif bundle_type == "3":
+                            amount = 100
+                            data = "10 GB"
+                            if amount > account_balance:
+                                print("Your balance is not enough to complete the transaction")
+                                continue
+                            else:
+                                account_balance = account_balance - amount
+                                print(f"You have successfully purchased {data} for {amount}")
+                                break
+                        elif bundle_type == "4":
+                            ...
                     else:
                         print("Invalid Entry")
                         continue
