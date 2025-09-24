@@ -1,0 +1,245 @@
+import sys, csv
+# Problem Set 2, MOMO Application with Functions
+
+# -----------------------------------
+# Helper code
+# You don't need to understand this helper code,
+# but you will have to know how to use the functions
+# (so be sure to read the docstrings!)
+#Description of functions to be implemented:
+
+
+def transfer_money(account_balance, password, customer_list):
+    
+    '''
+    account_balance (float) : User's current account balance
+    password (int) : User' s MOMO pin
+    Transfers an amount to a Telestar customer after authorization
+    Returns account_balance
+    '''
+
+    print("\nTransfer Money:")
+    print("1. Telestar Network")
+    print("2. Other Networks")
+    active = True
+    while active:
+        try:
+            choice = int(input("Enter your transfer choice: ").strip())
+        except ValueError:
+            print("Invalid Entry")
+            continue
+        else:
+            if choice == 1:
+                not_verified = True
+                while not_verified:
+                    number = input("Enter the recipient's TeleStar phone number (should start with 059): ").strip()
+                    verify = input("Verify the phone number by entering it again: ").strip()
+                    if number == verify and number.startswith("059") and any(number == pnumber[0] for pnumber in customer_list ):
+                        for pnumber, ncustomer in customer_list:
+                            if pnumber == number:
+                                name_customer = ncustomer
+                        break
+                    else:
+                        print("Number does not match or is not in database")
+                        continue
+                while True:
+                    while True:
+                        try:
+                            amount = float(input("Enter the ammount that you want to transfer: ").strip())
+                        except ValueError:
+                            print("Invalid entry")
+                        else:
+                            break
+                    if amount > account_balance:
+                        print("Your balance is not enough to complete the transaction")
+                        continue
+                    else: 
+                        break
+                elevy = amount * 0.01
+                pin = int(input(f"Enter your MOMO pin to authorize transfer to {name_customer}: ").strip())
+                if pin == password:
+                    account_balance = account_balance - 0.2 - elevy - amount
+                    print(f"GHS {amount:.2f} has been sent successfully to {name_customer}, with E-levy charge of GHS{elevy:.2f}")
+                    print("Service Charge: GHS 0.20")
+                    print(f"New balance: GHS{account_balance:.2f}")
+                    return account_balance
+                else:
+                    sys.exit("Incorrect pin")
+
+
+            else:
+                print("Service not available")
+                break
+
+            
+            
+    # FILL IN YOUR CODE HERE AND DELETE "pass"
+    #pass
+
+def momopay_paybill(account_balance, merchant_list):
+    '''
+    account_balance (float) : User's current account balance
+    Allows customers to make payments with merchant IDs
+    Returns account_balance
+    '''
+    print("MomoPay/Paybill:")
+    while True:
+        id = input("Enter the 6-digit Merchant ID: ").strip()
+        if len(id) == 6 and any(id == example[0] for example in merchant_list):
+            for merch_id, merch_name in merchant_list:
+                if id == merch_id:
+                    id_name = merch_name
+                    break
+            print(f"Proceed to make payment to merchant, {merch_name}")
+            while True:
+                while True:
+                    try:
+                        amount = float(input("Enter the amount to pay: "))
+                    except ValueError:
+                        print("Invalid amount entered")
+                    else:
+                        break
+                if amount > account_balance:
+                        print("Your balance is not enough to complete the transaction")
+                        continue
+                else: 
+                    elevy = amount * 0.01
+                    account_balance = account_balance - elevy - amount
+                    print(f"GHS{amount:.2f} has been paid successfully to {merch_name}, with E-levy charge of GHS{elevy:.2f}")
+                    print(f"New balance: GHS{account_balance:.2f}")
+                    return account_balance
+        else: 
+            print("Invalid Merchant ID")
+            continue
+
+    # FILL IN YOUR CODE HERE AND DELETE "pass"
+    
+
+def airtime_bundle(account_balance):
+    '''
+    account_balance (float) : User's current account balance
+    Allows customers to buy airtime and data bundles of choice
+    Returns account_balance
+    '''
+    print("Airtime and Bundles")
+    print("1. Buy Airtime\n2. Buy Bundles")
+    while True:
+        while True:
+            try:
+                choice = int(input("Enter your choice: ").strip())
+            except ValueError:
+                print("Invalid entry")
+            else:
+                break
+        if choice == 1 or choice==2:
+            if choice == 1:
+                print("Buy Airtime:")
+                while True:
+                    while True:
+                        try:
+                            airtime = float(input("How much airtime do you want to buy"))
+                        except ValueError:
+                            print("Invalid Entry")
+                        else:
+                            break
+                    if airtime > account_balance:
+                        print("Your balance is not enough to complete the transaction")
+                        continue
+                    else:
+                        account_balance = account_balance - airtime
+                        print("You have successfully purchased airtime worth")
+                        break
+
+                
+            break
+        else:
+            continue
+
+    # FILL IN YOUR CODE HERE AND DELETE "pass"
+    
+
+def allow_cashout(account_balance,password):
+    '''
+    account_balance (float) : User's current account balance
+    password (int) : User' s MOMO pin
+    Lets a random vendor send prompt for user to cash out a random amount
+    Customers then authorize cashout prompt with pin
+    Returns account_balance
+    '''
+
+    # FILL IN YOUR CODE HERE AND DELETE "pass"
+    pass
+
+
+
+def my_wallet(account_balance, password):
+    '''
+    account_balance (float) : User's current account balance
+    password (int) : User' s MOMO pin
+    Allows users to top up, view transaction history and change pin
+    Returns account_balance, password
+    '''
+
+    # FILL IN YOUR CODE HERE AND DELETE "pass"
+    pass
+
+
+
+def main():
+    customers = []
+    merchants = []
+    with open("telestar_customer_list.csv") as cust:
+        reader = csv.DictReader(cust)
+        customers = [(row["Phone Number"], row["Name of Customer"]) for row in reader]
+        
+    with open("merchant_list.csv") as merch:
+        reader = csv.DictReader(merch)
+        merchants = [(row["Vendor ID"], row["Vendor Name"]) for row in reader]
+
+    current_balance = float(1000)  # Starting balance
+    MOMO_pin = 7209  # User's 4-digit MOMO PIN
+    start = True
+    attempt = 0
+    while start:
+        hashcode = input("Enter the TeleStar code: ").strip()
+        # Check if the entered code is correct
+        if hashcode == "*150#":
+            while True:
+
+                # Display main menu
+                print("\n\nWelcome to TeleStar Mobile Money! Please select an option:")
+                print("1. Transfer Money")
+                print("2. MOMO Pay")
+                print("3. Airtime and Bundles")
+                print("4. Allow Cash Out")
+                print("5. My Wallet")
+
+                # Main program based on user's choice, where function are called
+                choice = int(input("Enter your choice: ").strip())
+                if choice == 1:
+                    current_balance = transfer_money(current_balance, MOMO_pin, customers)
+                elif choice == 2:
+                    current_balance = momopay_paybill(current_balance, merchants)
+                elif choice == 3:
+                    current_balance = airtime_bundle(current_balance)
+                elif choice == 4:
+                    current_balance = allow_cashout(current_balance, MOMO_pin)
+                elif choice == 5:
+                    my_wallet(current_balance, MOMO_pin)
+
+                # Ask if user wants to continue or exit
+                exit_response = input("Do you want to perform another operation? (yes/no): ")
+                if exit_response.lower().strip() != "yes":
+                    print("Thank you for using our service!")
+                    start = False
+                    break
+        else:
+            print("Invalid short code. Please try again.")
+            attempt += 1
+        if attempt == 3:
+            start = False
+            print(f"You have exhausted the maximum number of {attempt} attempts. Please restart the program")
+
+
+if __name__ == "__main__":
+    main()
