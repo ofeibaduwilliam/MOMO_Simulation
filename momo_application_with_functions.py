@@ -147,9 +147,13 @@ def airtime_bundle(account_balance):
                         continue
                     else:
                         account_balance = account_balance - airtime
-                        print("You have successfully purchased airtime worth")
+                        print(f"You have successfully purchased airtime worth {airtime}")
                         break
-
+            elif choice == 2:
+                print("Buy Bundles:")
+                print("1. GHS 5 (280 MB)")
+                print("")
+            
                 
             break
         else:
