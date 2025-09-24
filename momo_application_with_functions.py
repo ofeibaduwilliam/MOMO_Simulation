@@ -151,8 +151,17 @@ def airtime_bundle(account_balance):
                         break
             elif choice == 2:
                 print("Buy Bundles:")
-                print("1. GHS 5 (280 MB)")
-                print("")
+                print("1. GHC 5 (280 MB)")
+                print("2. GHC 10 (667 MB)")
+                print("3. GHC 100 (10GB)")
+                print("4. Flexi-Bundle (GHS0 - GHS400)")
+                while True:
+                    bundle_type = input("Choose your bundle type: ").strip()
+                    if bundle_type == "1" or bundle_type == "2" or bundle_type == "3" or bundle_type == "4":
+                        pass
+                    else:
+                        print("Invalid Entry")
+                        continue
             
                 
             break
