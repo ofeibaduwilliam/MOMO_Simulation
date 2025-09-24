@@ -135,17 +135,18 @@ def airtime_bundle(account_balance):
                 while True:
                     while True:
                         try:
-                            airtime = float(input("How much airtime do you want to buy"))
+                            airtime = float(input("How much airtime do you want to buy: "))
                         except ValueError:
                             print("Invalid Entry")
                         else:
                             break
-                    if airtime > account_balance or airtime < 0:
+                    if airtime > account_balance or airtime < 0.0:
                         print("Your balance is not enough to complete the transaction")
                         continue
                     else:
                         account_balance = account_balance - airtime
                         print(f"You have successfully purchased airtime worth {airtime}")
+                        print(f"New balance: GHS{account_balance:.2f}")
                         break
             elif choice == 2:
                 while True:
@@ -157,34 +158,37 @@ def airtime_bundle(account_balance):
                     bundle_type = input("Choose your bundle type: ").strip()
                     if bundle_type == "1" or bundle_type == "2" or bundle_type == "3" or bundle_type == "4":
                         if bundle_type == "1":
-                            amount = 5
+                            amount = 5.0
                             data = "280 MB"
-                            if amount > account_balance or amount < 0:
+                            if amount > account_balance or amount < 0.0:
                                 print("Your balance is not enough to complete the transaction")
                                 continue
                             else:
                                 account_balance = account_balance - amount
-                                print(f"You have successfully purchased {data} for {amount}")
+                                print(f"You have successfully purchased {data} for {amount:.2f}")
+                                print(f"New balance: GHS{account_balance:.2f}")
                                 break
                         elif bundle_type == "2":
-                            amount = 10
+                            amount = 10.0
                             data = "667 MB"
-                            if amount > account_balance or amount < 0:
+                            if amount > account_balance or amount < 0.0:
                                 print("Your balance is not enough to complete the transaction")
                                 continue
                             else:
                                 account_balance = account_balance - amount
-                                print(f"You have successfully purchased {data} for {amount}")
+                                print(f"You have successfully purchased {data} for {amount:.2f}")
+                                print(f"New balance: GHS{account_balance:.2f}")
                                 break
                         elif bundle_type == "3":
-                            amount = 100
+                            amount = 100.0
                             data = "10 GB"
-                            if amount > account_balance or amount < 0:
+                            if amount > account_balance or amount < 0.0:
                                 print("Your balance is not enough to complete the transaction")
                                 continue
                             else:
                                 account_balance = account_balance - amount
-                                print(f"You have successfully purchased {data} for {amount}")
+                                print(f"You have successfully purchased {data} for {amount:.2f}")
+                                print(f"New balance: GHS{account_balance:.2f}")
                                 break
                         elif bundle_type == "4":
                             while True:
@@ -195,22 +199,23 @@ def airtime_bundle(account_balance):
                                         print("Invalid Entry")
                                     else:
                                         break
-                                if amount > 400:
-                                    print("Enrty beyond range")
+                                if amount > 400.0:
+                                    print("Entry beyond range")
                                     continue
                                 else:
-                                    if amount > account_balance or amount < 0:
-                                        print("Your balance is not enough to complete the transaction")
+                                    if amount > float(account_balance) or amount < 0.0:
+                                        print("Your balance is not enough to complete the transaction.")
                                         continue
                                     else:
                                         account_balance = account_balance - amount
-                                        print(f"You have successfully purchased amount worth {amount}")
+                                        data_received = (amount/0.01786) + (0.05 * amount)
+                                        print(f"{data_received:.1f}MB Data Bundle worth GHS{amount:.2f} successfully purchased")
+                                        print(f"New balance: GHS{account_balance:.2f}")
                                         break
                     else:
                         print("Invalid Entry")
                         continue
             
-                
             break
         else:
             continue
