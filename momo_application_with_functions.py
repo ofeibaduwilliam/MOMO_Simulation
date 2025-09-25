@@ -1,4 +1,4 @@
-import sys, csv
+import sys, csv,random
 # Problem Set 2, MOMO Application with Functions
 
 # -----------------------------------
@@ -223,7 +223,7 @@ def airtime_bundle(account_balance):
     # FILL IN YOUR CODE HERE AND DELETE "pass"
     
 
-def allow_cashout(account_balance,password):
+def allow_cashout(account_balance, password):
     '''
     account_balance (float) : User's current account balance
     password (int) : User' s MOMO pin
@@ -231,9 +231,31 @@ def allow_cashout(account_balance,password):
     Customers then authorize cashout prompt with pin
     Returns account_balance
     '''
+    print("Allow Cashout")
+    print("1. Yes\n2. No")
+    while True:
+        choice = input("Enter your choice: ").strip()
+        if choice == "1" or choice == "2":
+            if choice == "1":
+                vendor = random.choice(["Evergreen Enterprise", "William's Cashout centre", "Random Dude enterprises", "The Process"])
+                amount = random.randint(1, int(account_balance*0.5))
+                print(f"Cashout for GHS{amount:.2f} to {vendor}")
+                pin = input("Enter your MOMO PIN to authorize Cashout").strip()
+                while True:
+                    if pin == str(password):
+                        account_balance = account_balance - amount - 4.1
+                        print(f"Cashout made for GHS{amount:.2f} to {vendor}. Cashout fee of GHS4.10 was charged automatically from your wallet.")
+                        print(f"Current balance: GHS{account_balance:.2f}")
+                        return account_balance
+                    else:
+                        continue
 
+            else:
+                print("What are you even doing here?")
+                break
+        else:
+            continue
     # FILL IN YOUR CODE HERE AND DELETE "pass"
-    pass
 
 
 
@@ -243,8 +265,7 @@ def my_wallet(account_balance, password):
     password (int) : User' s MOMO pin
     Allows users to top up, view transaction history and change pin
     Returns account_balance, password
-    '''
-
+    '''    
     # FILL IN YOUR CODE HERE AND DELETE "pass"
     pass
 
