@@ -9,7 +9,7 @@ import sys, csv,random
 #Description of functions to be implemented:
 
 
-def transfer_money(account_balance, password, customer_list):
+def transfer_money(account_balance, password, customer_list, history):
     
     '''
     account_balance (float) : User's current account balance
@@ -45,7 +45,7 @@ def transfer_money(account_balance, password, customer_list):
                 while True:
                     while True:
                         try:
-                            amount = float(input("Enter the ammount that you want to transfer: ").strip())
+                            amount = float(input("Enter the amount that you want to transfer: ").strip())
                         except ValueError:
                             print("Invalid entry")
                         else:
@@ -56,8 +56,8 @@ def transfer_money(account_balance, password, customer_list):
                     else: 
                         break
                 elevy = amount * 0.01
-                pin = int(input(f"Enter your MOMO pin to authorize transfer to {name_customer}: ").strip())
-                if pin == password:
+                pin = input(f"Enter your MOMO pin to authorize transfer to {name_customer}: ").strip()
+                if pin == str(password):
                     account_balance = account_balance - 0.2 - elevy - amount
                     print(f"GHS {amount:.2f} has been sent successfully to {name_customer}, with E-levy charge of GHS{elevy:.2f}")
                     print("Service Charge: GHS 0.20")
@@ -76,7 +76,7 @@ def transfer_money(account_balance, password, customer_list):
     # FILL IN YOUR CODE HERE AND DELETE "pass"
     #pass
 
-def momopay_paybill(account_balance, merchant_list):
+def momopay_paybill(account_balance, merchant_list, history):
     '''
     account_balance (float) : User's current account balance
     Allows customers to make payments with merchant IDs
@@ -115,7 +115,7 @@ def momopay_paybill(account_balance, merchant_list):
     # FILL IN YOUR CODE HERE AND DELETE "pass"
     
 
-def airtime_bundle(account_balance):
+def airtime_bundle(account_balance, history):
     '''account_balance (float) : User's current account balance
     Allows customers to buy airtime and data bundles of choice
     Returns account_balance'''
@@ -167,7 +167,7 @@ def airtime_bundle(account_balance):
                                 account_balance = account_balance - amount
                                 print(f"You have successfully purchased {data} for {amount:.2f}")
                                 print(f"New balance: GHS{account_balance:.2f}")
-                                break
+                                return account_balance
                         elif bundle_type == "2":
                             amount = 10.0
                             data = "667 MB"
@@ -178,7 +178,7 @@ def airtime_bundle(account_balance):
                                 account_balance = account_balance - amount
                                 print(f"You have successfully purchased {data} for {amount:.2f}")
                                 print(f"New balance: GHS{account_balance:.2f}")
-                                break
+                                return account_balance
                         elif bundle_type == "3":
                             amount = 100.0
                             data = "10 GB"
@@ -189,7 +189,7 @@ def airtime_bundle(account_balance):
                                 account_balance = account_balance - amount
                                 print(f"You have successfully purchased {data} for {amount:.2f}")
                                 print(f"New balance: GHS{account_balance:.2f}")
-                                break
+                                return account_balance
                         elif bundle_type == "4":
                             while True:
                                 while True:
@@ -211,7 +211,7 @@ def airtime_bundle(account_balance):
                                         data_received = (amount/0.01786) + (0.05 * amount)
                                         print(f"{data_received:.1f}MB Data Bundle worth GHS{amount:.2f} successfully purchased")
                                         print(f"New balance: GHS{account_balance:.2f}")
-                                        break
+                                        return account_balance
                     else:
                         print("Invalid Entry")
                         continue
@@ -223,7 +223,7 @@ def airtime_bundle(account_balance):
     # FILL IN YOUR CODE HERE AND DELETE "pass"
     
 
-def allow_cashout(account_balance, password):
+def allow_cashout(account_balance, password, history):
     '''
     account_balance (float) : User's current account balance
     password (int) : User' s MOMO pin
@@ -240,7 +240,7 @@ def allow_cashout(account_balance, password):
                 vendor = random.choice(["Evergreen Enterprise", "William's Cashout centre", "Random Dude enterprises", "The Process"])
                 amount = random.randint(1, int(account_balance*0.5))
                 print(f"Cashout for GHS{amount:.2f} to {vendor}")
-                pin = input("Enter your MOMO PIN to authorize Cashout").strip()
+                pin = input("Enter your MOMO PIN to authorize Cashout: ").strip()
                 while True:
                     if pin == str(password):
                         account_balance = account_balance - amount - 4.1
@@ -259,15 +259,61 @@ def allow_cashout(account_balance, password):
 
 
 
-def my_wallet(account_balance, password):
+def my_wallet(account_balance, password, history):
     '''
     account_balance (float) : User's current account balance
     password (int) : User' s MOMO pin
     Allows users to top up, view transaction history and change pin
     Returns account_balance, password
     '''    
+    print("My Wallet:")
+    print("1. Top Up Balance")
+    print("2. Check Balance")
+    print("3. Change MoMo Pin")
+    print("4. Transaction History")
+    while True:
+        choice = input("Enter your choice: ")
+        if choice in ["1", "2", "3", '4']:
+            if choice == "1":
+                while True:
+                    try:
+                        amount = float(input("Enter amount to top-up balance with: "))
+                    except ValueError:
+                        print("Invalid Entry")
+                        continue
+                    else:
+                        break
+                account_balance = account_balance + amount
+                print(f"Balance top-up successful. New balance: GHS{account_balance:.2f}")
+                break
+            elif choice == "2":
+                print(f"Your account balance is GHS{account_balance:.2f}")
+                return account_balance, password
+            elif choice == "3":
+                while True:
+                    pin = input("Enter your MoMo Pin to change your pin: ").strip()
+                    if pin == str(password):
+                        while True:
+                            new_pin = input("Enter your new 4-digit MoMo Pin: ").strip()
+                            if len(new_pin) == len(password) and new_pin.isdigit():
+                                password = int(new_pin)
+                                print("MoMo Pin successfully changed!")
+                                return account_balance, password
+                            else:
+                                print("Invalid Entry")
+                                continue
+                        
+                    else:
+                        print("Invalid Entry")
+                        continue
+            elif choice == "4":
+                ...
+            break
+        else:
+            print("Invalid Entry")
+            continue
+    return account_balance, password
     # FILL IN YOUR CODE HERE AND DELETE "pass"
-    pass
 
 
 
@@ -311,7 +357,7 @@ def main():
                 elif choice == 4:
                     current_balance = allow_cashout(current_balance, MOMO_pin)
                 elif choice == 5:
-                    my_wallet(current_balance, MOMO_pin)
+                    current_balance, MOMO_pin= my_wallet(current_balance, MOMO_pin)
 
                 # Ask if user wants to continue or exit
                 exit_response = input("Do you want to perform another operation? (yes/no): ")
