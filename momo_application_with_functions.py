@@ -171,7 +171,7 @@ def airtime_bundle(account_balance, history):
                         continue
                     else:
                         account_balance = account_balance - airtime
-                        print(f"You have successfully purchased airtime worth {airtime}")
+                        print(f"You have successfully purchased airtime worth GHS{airtime}")
                         print(f"New balance: GHS{account_balance:.2f}")
                         #The Keeping transfer history thing
                         time_of_action = str(time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time())))
@@ -179,7 +179,7 @@ def airtime_bundle(account_balance, history):
                         format = {
                             "Timestamp": time_of_action,
                             "Type": form,
-                            "Amount(GHS)": amount,
+                            "Amount(GHS)": airtime,
                             "Charges(GHS)": f"{0.0}" ,
                             "Balance After": account_balance,
                             "Status" : "Success",
@@ -426,9 +426,9 @@ def my_wallet(account_balance, password, history):
             elif choice == "4":
                 print("--------------------------------------------")
                 for activity in history:
-                    for item in activity.items:
+                    for item in activity:
                         print(f"{item}: {activity[item]}")
-                        print("--------------------------------------------")
+                    print("--------------------------------------------")
                 return account_balance, password, history
             break
         else:
