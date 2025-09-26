@@ -1,4 +1,4 @@
-import sys, csv,random
+import sys, csv, random, time
 # Problem Set 2, MOMO Application with Functions
 
 # -----------------------------------
@@ -62,7 +62,20 @@ def transfer_money(account_balance, password, customer_list, history):
                     print(f"GHS {amount:.2f} has been sent successfully to {name_customer}, with E-levy charge of GHS{elevy:.2f}")
                     print("Service Charge: GHS 0.20")
                     print(f"New balance: GHS{account_balance:.2f}")
-                    return account_balance
+                    #The Feature of the keeping track of information
+                    time_of_action = str(time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time())))
+                    form = "Transfer of money"
+                    format = {
+                        "Timestamp": time_of_action,
+                        "Type": form,
+                        "Amount(GHS)": amount,
+                        "Charges(GHS)": f"{0.2 + elevy}" ,
+                        "Balance After": account_balance,
+                        "Status" : "Success",
+                        "Recipient" : "Owner",
+                    }
+                    history.append(format)
+                    return account_balance, history
                 else:
                     sys.exit("Incorrect pin")
 
@@ -107,7 +120,20 @@ def momopay_paybill(account_balance, merchant_list, history):
                     account_balance = account_balance - elevy - amount
                     print(f"GHS{amount:.2f} has been paid successfully to {merch_name}, with E-levy charge of GHS{elevy:.2f}")
                     print(f"New balance: GHS{account_balance:.2f}")
-                    return account_balance
+                    #The Keeping transfer history thing
+                    time_of_action = str(time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time())))
+                    form = "Momo Paybill"
+                    format = {
+                        "Timestamp": time_of_action,
+                        "Type": form,
+                        "Amount(GHS)": amount,
+                        "Charges(GHS)": f"{elevy}" ,
+                        "Balance After": account_balance,
+                        "Status" : "Success",
+                        "Recipient" : "Owner",
+                    }
+                    history.append(format)
+                    return account_balance, history
         else: 
             print("Invalid Merchant ID")
             continue
@@ -147,7 +173,20 @@ def airtime_bundle(account_balance, history):
                         account_balance = account_balance - airtime
                         print(f"You have successfully purchased airtime worth {airtime}")
                         print(f"New balance: GHS{account_balance:.2f}")
-                        break
+                        #The Keeping transfer history thing
+                        time_of_action = str(time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time())))
+                        form = "Airtime Purchase"
+                        format = {
+                            "Timestamp": time_of_action,
+                            "Type": form,
+                            "Amount(GHS)": amount,
+                            "Charges(GHS)": f"{0.0}" ,
+                            "Balance After": account_balance,
+                            "Status" : "Success",
+                            "Recipient" : "Owner",
+                        }
+                        history.append(format)
+                        return account_balance, history
             elif choice == 2:
                 while True:
                     print("Buy Bundles:")
@@ -167,7 +206,20 @@ def airtime_bundle(account_balance, history):
                                 account_balance = account_balance - amount
                                 print(f"You have successfully purchased {data} for {amount:.2f}")
                                 print(f"New balance: GHS{account_balance:.2f}")
-                                return account_balance
+                                #The Keeping transfer history thing
+                                time_of_action = str(time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time())))
+                                form = "Data Purchase"
+                                format = {
+                                    "Timestamp": time_of_action,
+                                    "Type": form,
+                                    "Amount(GHS)": amount,
+                                    "Charges(GHS)": f"{0.0}" ,
+                                    "Balance After": account_balance,
+                                    "Status" : "Success",
+                                    "Recipient" : "Owner",
+                                }
+                                history.append(format)
+                                return account_balance, history
                         elif bundle_type == "2":
                             amount = 10.0
                             data = "667 MB"
@@ -178,7 +230,20 @@ def airtime_bundle(account_balance, history):
                                 account_balance = account_balance - amount
                                 print(f"You have successfully purchased {data} for {amount:.2f}")
                                 print(f"New balance: GHS{account_balance:.2f}")
-                                return account_balance
+                                #The Keeping transfer history thing
+                                time_of_action = str(time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time())))
+                                form = "Data Purchase"
+                                format = {
+                                    "Timestamp": time_of_action,
+                                    "Type": form,
+                                    "Amount(GHS)": amount,
+                                    "Charges(GHS)": f"{0.0}" ,
+                                    "Balance After": account_balance,
+                                    "Status" : "Success",
+                                    "Recipient" : "Owner",
+                                }
+                                history.append(format)
+                                return account_balance, history
                         elif bundle_type == "3":
                             amount = 100.0
                             data = "10 GB"
@@ -189,7 +254,20 @@ def airtime_bundle(account_balance, history):
                                 account_balance = account_balance - amount
                                 print(f"You have successfully purchased {data} for {amount:.2f}")
                                 print(f"New balance: GHS{account_balance:.2f}")
-                                return account_balance
+                                #The Keeping transfer history thing
+                                time_of_action = str(time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time())))
+                                form = "Data Purchase"
+                                format = {
+                                    "Timestamp": time_of_action,
+                                    "Type": form,
+                                    "Amount(GHS)": amount,
+                                    "Charges(GHS)": f"{0.0}" ,
+                                    "Balance After": account_balance,
+                                    "Status" : "Success",
+                                    "Recipient" : "Owner",
+                                }
+                                history.append(format)
+                                return account_balance, history
                         elif bundle_type == "4":
                             while True:
                                 while True:
@@ -211,7 +289,20 @@ def airtime_bundle(account_balance, history):
                                         data_received = (amount/0.01786) + (0.05 * amount)
                                         print(f"{data_received:.1f}MB Data Bundle worth GHS{amount:.2f} successfully purchased")
                                         print(f"New balance: GHS{account_balance:.2f}")
-                                        return account_balance
+                                        #The Keeping transfer history thing
+                                        time_of_action = str(time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time())))
+                                        form = "Data Purchase"
+                                        format = {
+                                            "Timestamp": time_of_action,
+                                            "Type": form,
+                                            "Amount(GHS)": amount,
+                                            "Charges(GHS)": f"{0.0}" ,
+                                            "Balance After": account_balance,
+                                            "Status" : "Success",
+                                            "Recipient" : "Owner",
+                                        }
+                                        history.append(format)
+                                        return account_balance, history
                     else:
                         print("Invalid Entry")
                         continue
@@ -246,7 +337,20 @@ def allow_cashout(account_balance, password, history):
                         account_balance = account_balance - amount - 4.1
                         print(f"Cashout made for GHS{amount:.2f} to {vendor}. Cashout fee of GHS4.10 was charged automatically from your wallet.")
                         print(f"Current balance: GHS{account_balance:.2f}")
-                        return account_balance
+                        #The Keeping transfer history thing
+                        time_of_action = str(time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time())))
+                        form = "Cashout"
+                        format = {
+                            "Timestamp": time_of_action,
+                            "Type": form,
+                            "Amount(GHS)": amount,
+                            "Charges(GHS)": f"{4.10}" ,
+                            "Balance After": account_balance,
+                            "Status" : "Success",
+                            "Recipient" : "Owner",
+                        }
+                        history.append(format)
+                        return account_balance, history
                     else:
                         continue
 
@@ -285,7 +389,20 @@ def my_wallet(account_balance, password, history):
                         break
                 account_balance = account_balance + amount
                 print(f"Balance top-up successful. New balance: GHS{account_balance:.2f}")
-                break
+                #The Keeping transfer history thing
+                time_of_action = str(time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time())))
+                form = "Balance Top-Up"
+                format = {
+                    "Timestamp": time_of_action,
+                    "Type": form,
+                    "Amount(GHS)": amount,
+                    "Charges(GHS)": f"{0.0}" ,
+                    "Balance After": account_balance,
+                    "Status" : "Success",
+                    "Recipient" : "Owner",
+                    }
+                history.append(format)
+                return account_balance, password, history
             elif choice == "2":
                 print(f"Your account balance is GHS{account_balance:.2f}")
                 return account_balance, password
@@ -298,7 +415,7 @@ def my_wallet(account_balance, password, history):
                             if len(new_pin) == len(password) and new_pin.isdigit():
                                 password = int(new_pin)
                                 print("MoMo Pin successfully changed!")
-                                return account_balance, password
+                                return account_balance, password, history
                             else:
                                 print("Invalid Entry")
                                 continue
@@ -307,12 +424,17 @@ def my_wallet(account_balance, password, history):
                         print("Invalid Entry")
                         continue
             elif choice == "4":
-                ...
+                print("--------------------------------------------")
+                for activity in history:
+                    for item in activity.items:
+                        print(f"{item}: {activity[item]}")
+                        print("--------------------------------------------")
+                return account_balance, password, history
             break
         else:
             print("Invalid Entry")
             continue
-    return account_balance, password
+    return account_balance, password, history
     # FILL IN YOUR CODE HERE AND DELETE "pass"
 
 
@@ -320,6 +442,7 @@ def my_wallet(account_balance, password, history):
 def main():
     customers = []
     merchants = []
+    transfer_history = []
     with open("telestar_customer_list.csv") as cust:
         reader = csv.DictReader(cust)
         customers = [(row["Phone Number"], row["Name of Customer"]) for row in reader]
@@ -349,15 +472,15 @@ def main():
                 # Main program based on user's choice, where function are called
                 choice = int(input("Enter your choice: ").strip())
                 if choice == 1:
-                    current_balance = transfer_money(current_balance, MOMO_pin, customers)
+                    current_balance, transfer_history = transfer_money(current_balance, MOMO_pin, customers, transfer_history)
                 elif choice == 2:
-                    current_balance = momopay_paybill(current_balance, merchants)
+                    current_balance, transfer_history = momopay_paybill(current_balance, merchants, transfer_history)
                 elif choice == 3:
-                    current_balance = airtime_bundle(current_balance)
+                    current_balance, transfer_history = airtime_bundle(current_balance, transfer_history)
                 elif choice == 4:
-                    current_balance = allow_cashout(current_balance, MOMO_pin)
+                    current_balance, transfer_history = allow_cashout(current_balance, MOMO_pin, transfer_history)
                 elif choice == 5:
-                    current_balance, MOMO_pin= my_wallet(current_balance, MOMO_pin)
+                    current_balance, MOMO_pin, transfer_history= my_wallet(current_balance, MOMO_pin, transfer_history)
 
                 # Ask if user wants to continue or exit
                 exit_response = input("Do you want to perform another operation? (yes/no): ")
@@ -375,3 +498,17 @@ def main():
 
 if __name__ == "__main__":
     main()
+    '''
+    time_of_action = str(time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time())))
+    form =
+    format = {
+        "Timestamp": time_of_action
+        "Type": form
+        "Amount(GHS)": amount
+        "Charges(GHS)": 0
+        "Balance After": current_balance
+        "Status" : "Success"
+        "Recipient" : "Owner"
+    }
+    '''
+
